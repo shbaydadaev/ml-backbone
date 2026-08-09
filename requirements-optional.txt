@@ -1,0 +1,7 @@
+# Optional extras referenced in READMEs (comparisons & production wrappers)
+scikit-learn      # sanity-check our from-scratch models
+matplotlib        # plot decision boundaries / training curves
+umap-learn        # unsupervised/dimensionality_reduction/umap_wrapper.py
+xgboost           # ensemble/README.md production boosters
+lightgbm
+catboost

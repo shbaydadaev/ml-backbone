@@ -1,0 +1,9 @@
+# ML Backbone — full environment (PyTorch-based)
+# Runs every module in the repo. NumPy-only users can install just numpy.
+
+numpy>=1.26
+
+# Deep learning stack: deep_learning/, self_supervised/, generative_ai/,
+# reinforcement/{dqn,actor_critic}, transfer/
+torch>=2.2
+torchvision>=0.17
