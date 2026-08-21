@@ -30,6 +30,7 @@ if __name__ == "__main__":
         print("pip install torch"); raise SystemExit
     from deep_learning.cnn.simple_cnn import make_data
     torch.manual_seed(0)
+    from common.utils import use_gpu; use_gpu()
     X, y = make_data()
     model = TinyViT()
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)

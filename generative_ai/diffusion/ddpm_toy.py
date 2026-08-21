@@ -12,7 +12,8 @@ import math
 
 
 def two_moons(n=1000, seed=0):
-    g = torch.Generator().manual_seed(seed)
+    from common.utils import seeded_generator
+    g = seeded_generator(seed)
     t = torch.rand(n // 2, generator=g) * math.pi
     a = torch.stack([t.cos(), t.sin()], 1)
     b = torch.stack([1 - t.cos(), 0.5 - t.sin()], 1)
@@ -31,6 +32,7 @@ class EpsNet(nn.Module if torch else object):
 
 
 def train_and_sample(T=100, steps=2000):
+    from common.utils import use_gpu; use_gpu()
     if torch is None:
         print("pip install torch"); return
     torch.manual_seed(0)
@@ -58,6 +60,7 @@ def train_and_sample(T=100, steps=2000):
                 + beta[t].sqrt() * z
     print(f"sampled mean {x.mean(0).tolist()} std {x.std(0).tolist()} "
           f"(data: mean {X.mean(0).tolist()} std {X.std(0).tolist()})")
+    return x
 
 
 if __name__ == "__main__":

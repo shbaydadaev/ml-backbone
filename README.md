@@ -4,7 +4,10 @@ A study / interview / project-planning library that mirrors the **Machine Learni
 Every branch of the map has its own folder with:
 
 - **README.md** — intuition, math sketch, complexity, when to use, and interview questions
+- **Architecture diagrams** — Mermaid block diagrams of each algorithm family (rendered natively by GitHub)
+- **Reference papers** — the canonical / most-cited paper for every topic on the map
 - **Python code** — compact, dependency-light, from-scratch implementations (NumPy first, PyTorch where needed), each runnable as a demo: `python -m <package>.<module>`
+- **Tests** — `tests/` verifies every branch on a small real dataset (mini-MNIST digits, a sine time series, GridWorld, toy 2-D distributions); **the whole suite runs on the GPU automatically** when CUDA is available (with a transparent CPU fallback), finishing in well under a minute
 
 ## Repository Map (mirrors the mind map)
 
@@ -35,10 +38,27 @@ ml-backbone/
 │   └── multimodal/              GPT-4V, Gemini Pro, LLaVA, Qwen-VL notes + CLIP zero-shot
 ├── ensemble/                    Bagging/Random Forest, Boosting (AdaBoost, GBM, XGBoost/LightGBM/CatBoost), Stacking, Voting
 ├── probabilistic/               Bayesian Networks, HMM, Markov Random Fields
+├── tests/                       Branch-by-branch tests on mini-MNIST / time series / GridWorld
 └── docs/
     ├── ARCHITECTURE.md          Select the Right Tool + Multi-Model Pipeline design
     └── STUDY_PLANS.md           12-week roadmap + per-branch study plans and projects
 ```
+
+## Run the tests
+
+```bash
+python -m pytest tests/ -q        # 48 tests, <1 min, no downloads
+                                  # -> runs on the GPU automatically if CUDA is available
+ML_BACKBONE_CPU=1 python -m pytest tests/ -q     # force CPU explicitly
+```
+
+## GPU support
+
+Every PyTorch demo and every test is GPU-first: `common/utils.py:use_gpu()` sets
+`torch.set_default_device("cuda")` when a GPU is present, so all models, data and
+training steps land on the GPU with zero `.to(device)` boilerplate. Without CUDA the
+identical code runs on CPU. `tests/test_gpu.py` asserts real GPU placement (auto-skipped
+on CPU-only machines), and `ML_BACKBONE_CPU=1` forces CPU when you want it.
 
 ## Quickstart
 

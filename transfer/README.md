@@ -14,3 +14,18 @@ Practical ladder: freeze-all → unfreeze top block → unfreeze all with discri
 2. When would feature extraction beat full fine-tuning? (few labels — less overfitting)
 3. What is LoRA doing mathematically? (low-rank ΔW = BA added to frozen W)
 4. Negative transfer: when does pretraining hurt?
+
+## Architecture (diagram)
+
+```mermaid
+flowchart LR
+    P[(Pretrained backbone<br/>e.g. ResNet-18 on ImageNet)] --> FE[Feature extraction:<br/>freeze backbone ❄️<br/>train new head only]
+    P --> FT[Fine-tuning:<br/>backbone lr = 1e-5 🔥<br/>head lr = 1e-3 🔥🔥]
+    FE & FT --> T[Your task<br/>small labeled dataset]
+```
+
+## Reference papers
+- Yosinski et al. (2014), *How Transferable Are Features in Deep Neural Networks?*
+- Pan & Yang (2010), *A Survey on Transfer Learning*
+- Howard & Ruder (2018), *Universal Language Model Fine-tuning (ULMFiT)* — discriminative LRs
+- Kornblith, Shlens & Le (2019), *Do Better ImageNet Models Transfer Better?*

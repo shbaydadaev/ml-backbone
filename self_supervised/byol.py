@@ -12,6 +12,7 @@ def mlp(i, o):
 
 
 def demo(steps=300, n=128, d=32, ema=0.99):
+    from common.utils import use_gpu; use_gpu()
     torch.manual_seed(0)
     online, target = mlp(d, 16), mlp(d, 16)
     target.load_state_dict(online.state_dict())

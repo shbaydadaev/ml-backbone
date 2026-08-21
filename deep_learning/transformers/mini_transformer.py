@@ -75,6 +75,7 @@ if __name__ == "__main__":
     if torch is None:
         print("pip install torch"); raise SystemExit
     torch.manual_seed(0)
+    from common.utils import use_gpu; use_gpu()
     chars = sorted(set(TEXT)); stoi = {c: i for i, c in enumerate(chars)}
     data = torch.tensor([stoi[c] for c in TEXT])
     model = MiniGPT(len(chars))

@@ -26,3 +26,32 @@ Learn a mapping f: X → y from labeled pairs. Two sub-tasks: **regression** (co
 5. SVM: role of C; primal vs dual; what a kernel buys you.
 6. How does a tree decide a split? Compute Gini gain by hand on 6 points.
 7. k-NN: effect of k on bias/variance; why feature scaling matters.
+
+## Architecture (diagram)
+
+```mermaid
+flowchart LR
+    D[(Labeled data<br/>X, y)] --> S{y type?}
+    S -->|continuous| R[Regression]
+    S -->|discrete| C[Classification]
+    R --> R1[Linear] & R2[Polynomial] & R3[Ridge / Lasso]
+    C --> C1[Logistic] & C2[Naive Bayes] & C3[k-NN] & C4[Decision Tree] & C5[SVM]
+    R1 & R2 & R3 & C1 & C2 & C3 & C4 & C5 --> F[fit: minimize loss + regularizer]
+    F --> P[predict on new X] --> E[evaluate: R² / accuracy / F1]
+```
+
+```mermaid
+flowchart TD
+    subgraph "Logistic regression as a 1-layer net"
+        X2[x ∈ ℝᵈ] --> W[w·x + b] --> SIG[σ sigmoid] --> P2[P y=1]
+    end
+```
+
+## Reference papers
+- Legendre (1805) / Gauss — least squares (linear regression origin)
+- Hoerl & Kennard (1970), *Ridge Regression: Biased Estimation for Nonorthogonal Problems*
+- Tibshirani (1996), *Regression Shrinkage and Selection via the Lasso*
+- Cox (1958), *The Regression Analysis of Binary Sequences* (logistic regression)
+- Cover & Hart (1967), *Nearest Neighbor Pattern Classification*
+- Breiman et al. (1984), *Classification and Regression Trees (CART)*; Quinlan (1993), *C4.5*
+- Cortes & Vapnik (1995), *Support-Vector Networks*

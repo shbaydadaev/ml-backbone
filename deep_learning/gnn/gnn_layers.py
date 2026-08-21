@@ -46,7 +46,8 @@ class GATLayer(nn.Module if torch else object):
 
 
 def two_communities(n=40, p_in=0.35, p_out=0.03, seed=0):
-    g = torch.Generator().manual_seed(seed)
+    from common.utils import seeded_generator
+    g = seeded_generator(seed)
     y = torch.tensor([0] * (n // 2) + [1] * (n // 2))
     prob = torch.where(y[:, None] == y[None, :], p_in, p_out)
     A = (torch.rand(n, n, generator=g) < prob).float()
@@ -58,6 +59,7 @@ def two_communities(n=40, p_in=0.35, p_out=0.03, seed=0):
 if __name__ == "__main__":
     if torch is None:
         print("pip install torch"); raise SystemExit
+    from common.utils import use_gpu; use_gpu()
     X, A, y = two_communities()
     for name, Layer in (("GCN", GCNLayer), ("SAGE", SAGELayer), ("GAT", GATLayer)):
         torch.manual_seed(0)

@@ -29,3 +29,30 @@ from catboost import CatBoostClassifier; CatBoostClassifier(iterations=500, cat_
 4. Level-wise (XGBoost default) vs leaf-wise (LightGBM) growth: trade-offs?
 5. What is target leakage with categorical mean-encoding and how does CatBoost avoid it?
 6. Why must stacking use out-of-fold predictions for the meta-learner?
+
+## Architecture (diagram)
+
+```mermaid
+flowchart LR
+    D[(Training data)] --> BG[Bagging: bootstrap samples<br/>→ parallel trees → vote<br/>RF adds random feature subsets]
+    D --> BO[Boosting: sequential learners,<br/>each fits previous errors/residuals]
+    D --> ST[Stacking: out-of-fold predictions<br/>become features for a meta-model]
+    D --> VT[Voting: hard majority or<br/>soft average of probabilities]
+    BG & BO & ST & VT --> P[final prediction]
+```
+
+```mermaid
+flowchart LR
+    subgraph "Gradient boosting step"
+        R0[residuals r = y − F x] --> T1[fit small tree to r] --> UPD["F ← F + η·tree"] --> R0
+    end
+```
+
+## Reference papers
+- Breiman (1996), *Bagging Predictors*; Breiman (2001), *Random Forests*
+- Freund & Schapire (1997), *A Decision-Theoretic Generalization of On-Line Learning (AdaBoost)*
+- Friedman (2001), *Greedy Function Approximation: A Gradient Boosting Machine*
+- Chen & Guestrin (2016), *XGBoost: A Scalable Tree Boosting System*
+- Ke et al. (2017), *LightGBM: A Highly Efficient Gradient Boosting Decision Tree*
+- Prokhorenkova et al. (2018), *CatBoost: Unbiased Boosting with Categorical Features*
+- Wolpert (1992), *Stacked Generalization*

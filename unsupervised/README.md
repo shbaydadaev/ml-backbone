@@ -38,3 +38,37 @@ Metrics: support = P(A∪B), confidence = P(B|A), lift = conf / P(B) (lift > 1 �
 4. t-SNE: why can't you trust between-cluster distances in the plot? What does perplexity control?
 5. Derive lift; why can confidence be misleading? (popular consequents)
 6. Why is FP-Growth faster than Apriori? (no candidate explosion, 2 DB scans)
+
+## Architecture (diagram)
+
+```mermaid
+flowchart LR
+    D[(Unlabeled data X)] --> Q{Goal?}
+    Q -->|group points| CL[Clustering]
+    Q -->|compress / visualize| DR[Dimensionality reduction]
+    Q -->|co-occurrence patterns| AR[Association rules]
+    CL --> K[K-Means<br/>centroids] & DB[DBSCAN<br/>density] & AG[Agglomerative<br/>merge tree] & MS[Mean Shift<br/>mode seeking] & FC[Fuzzy C-Means<br/>soft memberships]
+    DR --> PC[PCA / SVD<br/>linear projections] & LD[LDA<br/>supervised axes] & TS[t-SNE / UMAP<br/>nonlinear embeddings]
+    AR --> AP[Apriori] & FP[FP-Growth] & EC[Eclat]
+```
+
+```mermaid
+flowchart LR
+    subgraph "K-Means loop (Lloyd's)"
+        I[k-means++ init] --> A[assign each x to<br/>nearest center] --> U[move centers to<br/>cluster means] --> T{converged?}
+        T -->|no| A
+        T -->|yes| O[labels + inertia]
+    end
+```
+
+## Reference papers
+- MacQueen (1967) / Lloyd (1982) — K-Means; Arthur & Vassilvitskii (2007), *k-means++*
+- Ester et al. (1996), *A Density-Based Algorithm for Discovering Clusters (DBSCAN)*
+- Comaniciu & Meer (2002), *Mean Shift: A Robust Approach Toward Feature Space Analysis*
+- Bezdek (1981), *Pattern Recognition with Fuzzy Objective Function Algorithms* (Fuzzy C-Means)
+- Pearson (1901) / Hotelling (1933) — PCA
+- van der Maaten & Hinton (2008), *Visualizing Data using t-SNE*
+- McInnes, Healy & Melville (2018), *UMAP: Uniform Manifold Approximation and Projection*
+- Agrawal & Srikant (1994), *Fast Algorithms for Mining Association Rules* (Apriori)
+- Han, Pei & Yin (2000), *Mining Frequent Patterns without Candidate Generation* (FP-Growth)
+- Zaki (2000), *Scalable Algorithms for Association Mining* (Eclat)

@@ -23,6 +23,7 @@ class ResidualBlock(nn.Module if torch else object):
 if __name__ == "__main__":
     if torch is None:
         print("pip install torch"); raise SystemExit
+    from common.utils import use_gpu; use_gpu()
     x = torch.randn(2, 8, 16, 16)
     deep = nn.Sequential(*[ResidualBlock(8) for _ in range(20)])   # 40 conv layers, no vanishing
     y = deep(x); y.mean().backward()

@@ -8,6 +8,7 @@ except ImportError:
 
 
 def demo(steps=400, n_classes=3, per=60):
+    from common.utils import use_gpu; use_gpu()
     if torch is None:
         print("pip install torch"); return
     torch.manual_seed(0)

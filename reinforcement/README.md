@@ -21,3 +21,35 @@ An agent learns a policy π(a|s) by interacting with an environment to maximize 
 3. Derive the REINFORCE gradient via the log-derivative trick; why subtract a baseline?
 4. Why is PPO's clipping needed? What breaks with plain policy gradient + large steps?
 5. When do you need DDPG/SAC instead of DQN? (continuous action spaces)
+
+## Architecture (diagram)
+
+```mermaid
+flowchart LR
+    A[Agent<br/>policy π / Q-table / network] -->|action aₜ| E[Environment<br/>GridWorld]
+    E -->|state sₜ₊₁, reward rₜ| A
+    A --> U{Update rule}
+    U --> QL["Q-Learning (off-policy):<br/>Q += α(r + γ·max Q(s') − Q)"]
+    U --> SA["SARSA (on-policy):<br/>Q += α(r + γ·Q(s',a') − Q)"]
+    U --> PG["Policy Gradient:<br/>∇ log π(a|s) · Gₜ"]
+    U --> AC["Actor-Critic:<br/>advantage = r + γV(s') − V(s)"]
+```
+
+```mermaid
+flowchart LR
+    subgraph "DQN additions over tabular Q"
+        S[state] --> N[Q-network] --> QV[Q values per action]
+        B[(Replay buffer)] --> N
+        TN[Target network<br/>synced every k steps] -.stable bootstrap.-> N
+    end
+```
+
+## Reference papers
+- Sutton & Barto (2018), *Reinforcement Learning: An Introduction* (the textbook)
+- Watkins & Dayan (1992), *Q-Learning*
+- Rummery & Niranjan (1994) — SARSA
+- Williams (1992), *Simple Statistical Gradient-Following Algorithms* (REINFORCE)
+- Mnih et al. (2015), *Human-level Control through Deep RL* (DQN, Nature)
+- Mnih et al. (2016), *Asynchronous Methods for Deep RL* (A3C/A2C)
+- Schulman et al. (2017), *Proximal Policy Optimization Algorithms* (PPO)
+- Lillicrap et al. (2016), *Continuous Control with Deep RL* (DDPG)

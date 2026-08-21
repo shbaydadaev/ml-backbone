@@ -12,6 +12,7 @@ from reinforcement.gridworld import GridWorld
 
 
 def train(episodes=300, gamma=0.95, eps=0.2, lr=1e-3, batch=64, buf_size=5000, sync=200):
+    from common.utils import use_gpu; use_gpu()
     if torch is None:
         print("pip install torch to run DQN"); return None
     env = GridWorld()
@@ -48,7 +49,7 @@ def train(episodes=300, gamma=0.95, eps=0.2, lr=1e-3, batch=64, buf_size=5000, s
                 target.load_state_dict(net.state_dict())
         returns.append(G)
     print(f"DQN avg return last 50 eps: {np.mean(returns[-50:]):.2f}")
-    return net
+    return net, returns
 
 
 if __name__ == "__main__":

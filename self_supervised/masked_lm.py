@@ -9,6 +9,7 @@ TEXT = "the quick brown fox jumps over the lazy dog " * 40
 
 
 def demo(steps=400, ctx=32, d=64):
+    from common.utils import use_gpu; use_gpu()
     torch.manual_seed(0)
     chars = sorted(set(TEXT)); stoi = {c: i for i, c in enumerate(chars)}
     V, MASK = len(chars) + 1, len(chars)                 # extra id = [MASK]

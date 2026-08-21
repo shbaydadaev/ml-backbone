@@ -17,6 +17,7 @@ def nt_xent(z1, z2, tau=0.5):
 
 
 def demo(steps=300, n=128, d=32):
+    from common.utils import use_gpu; use_gpu()
     torch.manual_seed(0)
     enc = nn.Sequential(nn.Linear(d, 64), nn.ReLU(), nn.Linear(64, 16))
     opt = torch.optim.Adam(enc.parameters(), lr=1e-3)

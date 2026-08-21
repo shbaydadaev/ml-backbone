@@ -31,6 +31,7 @@ if __name__ == "__main__":
     if torch is None:
         print("pip install torch"); raise SystemExit
     torch.manual_seed(0)
+    from common.utils import use_gpu; use_gpu()
     z = torch.randn(600, 2); A = torch.randn(2, 20)
     X = z @ A + 0.05 * torch.randn(600, 20)
     vae = VAE()

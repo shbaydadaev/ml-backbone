@@ -13,9 +13,11 @@ def real_batch(n, g):
 
 
 def train(steps=3000, zdim=8):
+    from common.utils import use_gpu; use_gpu()
     if torch is None:
         print("pip install torch"); return
-    g = torch.Generator().manual_seed(0)
+    from common.utils import seeded_generator
+    g = seeded_generator(0)
     torch.manual_seed(0)
     G = nn.Sequential(nn.Linear(zdim, 64), nn.ReLU(), nn.Linear(64, 64), nn.ReLU(),
                       nn.Linear(64, 2))
@@ -41,6 +43,7 @@ def train(steps=3000, zdim=8):
     left = (samples[:, 0] < 0).float().mean().item()
     print(f"mode coverage: {left:.2f} of samples on left mode (0.5 = both modes, "
           f"~0 or ~1 = mode collapse)")
+    return samples, left
 
 
 if __name__ == "__main__":

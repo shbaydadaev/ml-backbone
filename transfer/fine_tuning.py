@@ -7,10 +7,15 @@ except ImportError:
     torch = None
 
 
-def build(num_classes=10, backbone_lr=1e-5, head_lr=1e-3):
+def build(num_classes=10, backbone_lr=1e-5, head_lr=1e-3, pretrained=True):
+    from common.utils import use_gpu; use_gpu()
     if torch is None:
         raise ImportError("pip install torch torchvision")
-    model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT)
+    try:
+        model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT if pretrained else None)
+    except Exception as e:                                     # offline: fall back to random init
+        print(f"[transfer] pretrained weights unavailable ({type(e).__name__}); using random init")
+        model = models.resnet18(weights=None)
     model.fc = nn.Linear(model.fc.in_features, num_classes)
     opt = torch.optim.AdamW([
         {"params": [p for n, p in model.named_parameters() if not n.startswith("fc")],

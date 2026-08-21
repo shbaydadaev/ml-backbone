@@ -20,7 +20,8 @@ class SeqClassifier(nn.Module if torch else object):
 
 
 def make_data(n=512, T=30, seed=0):
-    g = torch.Generator().manual_seed(seed)
+    from common.utils import seeded_generator
+    g = seeded_generator(seed)
     x = torch.randn(n, T, 1, generator=g)
     y = (x[:, :5, 0].sum(1) > 0).long()          # label depends on the FIRST 5 steps
     return x, y
@@ -29,6 +30,7 @@ def make_data(n=512, T=30, seed=0):
 if __name__ == "__main__":
     if torch is None:
         print("pip install torch"); raise SystemExit
+    from common.utils import use_gpu; use_gpu()
     X, y = make_data()
     for kind in ("lstm", "gru", "bilstm"):
         torch.manual_seed(0)

@@ -14,6 +14,7 @@ from reinforcement.gridworld import GridWorld
 
 
 def train(episodes=800, gamma=0.95, lr=3e-3):
+    from common.utils import use_gpu; use_gpu()
     if torch is None:
         print("pip install torch to run A2C"); return
     env = GridWorld()
@@ -41,6 +42,7 @@ def train(episodes=800, gamma=0.95, lr=3e-3):
             s, G, steps = s2, G + r, steps + 1
         hist.append(G)
     print(f"A2C avg return last 100 eps: {np.mean(hist[-100:]):.2f}")
+    return actor, hist
 
 
 if __name__ == "__main__":

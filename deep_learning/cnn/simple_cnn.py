@@ -19,7 +19,8 @@ class SimpleCNN(nn.Module if torch else object):
 
 
 def make_data(n=256, seed=0):
-    g = torch.Generator().manual_seed(seed)
+    from common.utils import seeded_generator
+    g = seeded_generator(seed)
     X = torch.zeros(n, 1, 16, 16)
     y = torch.randint(0, 2, (n,), generator=g)
     idx = torch.randint(3, 13, (n,), generator=g)
@@ -33,6 +34,7 @@ if __name__ == "__main__":
     if torch is None:
         print("pip install torch"); raise SystemExit
     torch.manual_seed(0)
+    from common.utils import use_gpu; use_gpu()
     X, y = make_data()
     model, opt = SimpleCNN(), None
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)

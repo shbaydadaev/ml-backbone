@@ -3,8 +3,9 @@ import numpy as np
 
 
 class KMeans:
-    def __init__(self, k=3, n_iters=100, seed=0):
-        self.k, self.n_iters, self.rng = k, n_iters, np.random.default_rng(seed)
+    def __init__(self, k=3, n_iters=100, seed=0, n_init=5):
+        self.k, self.n_iters, self.n_init = k, n_iters, n_init
+        self.rng = np.random.default_rng(seed)
 
     def _init_pp(self, X):
         centers = [X[self.rng.integers(len(X))]]
@@ -14,6 +15,16 @@ class KMeans:
         return np.array(centers)
 
     def fit(self, X):
+        """Best of n_init restarts (lowest inertia) — Lloyd's only finds local optima."""
+        best = None
+        for _ in range(self.n_init):
+            self._fit_once(X)
+            if best is None or self.inertia < best[0]:
+                best = (self.inertia, self.centers, self.labels)
+        self.inertia, self.centers, self.labels = best
+        return self
+
+    def _fit_once(self, X):
         self.centers = self._init_pp(X)
         for _ in range(self.n_iters):
             d2 = ((X[:, None] - self.centers[None]) ** 2).sum(-1)
