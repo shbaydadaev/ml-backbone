@@ -1,5 +1,7 @@
 # ML Backbone — A From-Scratch Machine Learning Reference Library
 
+[![CI](https://github.com/shbaydadaev/ml-backbone/actions/workflows/ci.yml/badge.svg)](https://github.com/shbaydadaev/ml-backbone/actions/workflows/ci.yml)
+
 A study / interview / project-planning library that mirrors the **Machine Learning landscape map (2026 update)**.
 Every branch of the map has its own folder with:
 
@@ -7,7 +9,7 @@ Every branch of the map has its own folder with:
 - **Architecture diagrams** — Mermaid block diagrams of each algorithm family (rendered natively by GitHub)
 - **Reference papers** — the canonical / most-cited paper for every topic on the map
 - **Python code** — compact, dependency-light, from-scratch implementations (NumPy first, PyTorch where needed), each runnable as a demo: `python -m <package>.<module>`
-- **Tests** — `tests/` verifies every branch on a small real dataset (mini-MNIST digits, a sine time series, GridWorld, toy 2-D distributions); **the whole suite runs on the GPU automatically** when CUDA is available (with a transparent CPU fallback), finishing in well under a minute
+- **Tests** — `tests/` exercises every branch on small datasets (mini-MNIST digits, a sine time series, GridWorld, and toy 2-D distributions); PyTorch tests use CUDA automatically when available, while NumPy/scikit-learn tests remain on CPU
 
 ## Repository Map (mirrors the mind map)
 
@@ -47,33 +49,37 @@ ml-backbone/
 ## Run the tests
 
 ```bash
-python -m pytest tests/ -q        # 48 tests, <1 min, no downloads
-                                  # -> runs on the GPU automatically if CUDA is available
-ML_BACKBONE_CPU=1 python -m pytest tests/ -q     # force CPU explicitly
+python -m pip install -e ".[test]"
+python -m pytest tests/ -q
+ML_BACKBONE_CPU=1 python -m pytest tests/ -q     # force PyTorch tests onto CPU
+python -m pytest tests/ -q --cov                 # coverage, enforced at >=75%
 ```
 
 ## GPU support
 
-Every PyTorch demo and every test is GPU-first: `common/utils.py:use_gpu()` sets
+Every PyTorch demo and PyTorch-based test is GPU-first: `common/utils.py:use_gpu()` sets
 `torch.set_default_device("cuda")` when a GPU is present, so all models, data and
-training steps land on the GPU with zero `.to(device)` boilerplate. Without CUDA the
-identical code runs on CPU. `tests/test_gpu.py` asserts real GPU placement (auto-skipped
-on CPU-only machines), and `ML_BACKBONE_CPU=1` forces CPU when you want it.
+training steps land on the GPU with zero `.to(device)` boilerplate. NumPy and
+scikit-learn code remains CPU-based. Without CUDA, the PyTorch code runs on CPU.
+`tests/test_gpu.py` asserts real GPU placement (auto-skipped on CPU-only machines),
+and `ML_BACKBONE_CPU=1` forces CPU when you want it.
 
 ## Quickstart
 
 **Option A — pip**
 
 ```bash
-pip install -r requirements.txt       # numpy + torch + torchvision (runs everything)
-# or minimal:  pip install numpy      # NumPy-only modules run with just this
+python -m pip install -e .            # install the core library
+# or minimal: python -m pip install numpy  # NumPy-only modules
 python -m supervised.regression.linear_regression      # run any module as a demo
 python -m unsupervised.clustering.kmeans
 python -m deep_learning.transformers.mini_transformer
 ```
 
-Run modules **from the repo root** so package imports resolve.
-Extras used only in README comparisons: `pip install -r requirements-optional.txt`.
+Development tools and tests: `python -m pip install -e ".[dev]"`.
+Optional production wrappers: `python -m pip install -e ".[optional]"`.
+On CPU-only Linux systems, install the PyTorch CPU wheels first from
+`https://download.pytorch.org/whl/cpu` to avoid downloading CUDA runtimes.
 
 **Option B — Docker (PyTorch base image)**
 
@@ -94,5 +100,5 @@ docker run --rm -it ml-backbone bash                         # interactive shell
 ## Design principles
 
 1. **From scratch first** — NumPy implementations expose the math; library wrappers are noted in READMEs.
-2. **Self-contained demos** — every module has a `__main__` block with synthetic data; no downloads required.
+2. **Self-contained demos** — modules use synthetic data; transfer-learning demos may download explicitly requested pretrained weights.
 3. **Honest simplifications** — where a full method is impractical (t-SNE tricks, StyleGAN, PPO), the code implements the core idea and the README states exactly what was simplified.

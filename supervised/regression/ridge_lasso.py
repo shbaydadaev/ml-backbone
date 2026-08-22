@@ -27,17 +27,28 @@ class Lasso:
         return np.sign(z) * np.maximum(np.abs(z) - g, 0.0)
 
     def fit(self, X, y):
+        X = np.asarray(X, dtype=float)
+        y = np.asarray(y, dtype=float)
+        if X.ndim != 2 or y.ndim != 1 or len(X) != len(y):
+            raise ValueError("X must be 2-D and y must be a matching 1-D array")
+
         n, d = X.shape
-        self.b = y.mean()
-        r = y - self.b
+        self.x_mean = X.mean(axis=0)
+        self.y_mean = y.mean()
+        Xc = X - self.x_mean
+        r = y - self.y_mean
         self.w = np.zeros(d)
-        col_sq = (X ** 2).sum(axis=0) / n
+        col_sq = (Xc ** 2).sum(axis=0) / n
         for _ in range(self.n_iters):
             for j in range(d):
-                r += X[:, j] * self.w[j]              # remove j's contribution
-                rho = X[:, j] @ r / n
-                self.w[j] = self._soft(rho, self.alpha) / (col_sq[j] + 1e-12)
-                r -= X[:, j] * self.w[j]
+                if col_sq[j] <= 1e-15:                 # constant feature
+                    self.w[j] = 0.0
+                    continue
+                r += Xc[:, j] * self.w[j]              # remove j's contribution
+                rho = Xc[:, j] @ r / n
+                self.w[j] = self._soft(rho, self.alpha) / col_sq[j]
+                r -= Xc[:, j] * self.w[j]
+        self.b = self.y_mean - self.x_mean @ self.w
         return self
 
     def predict(self, X):

@@ -2,7 +2,9 @@
 net's projection of a second view. No negative pairs; collapse is avoided by the
 predictor + stop-gradient + slow-moving target. (torch)"""
 try:
-    import torch, torch.nn as nn, torch.nn.functional as F
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
 except ImportError:
     torch = None
 

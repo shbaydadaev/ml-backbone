@@ -1,17 +1,20 @@
 """Unsupervised branch: clustering, dimensionality reduction, association rules."""
 import numpy as np
-from unsupervised.clustering.kmeans import KMeans
-from unsupervised.clustering.dbscan import DBSCAN, two_moons
+import pytest
+
+from unsupervised.association_rules.apriori import apriori, rules
+from unsupervised.association_rules.eclat import eclat
+from unsupervised.association_rules.fp_growth import fp_growth
 from unsupervised.clustering.agglomerative import Agglomerative
-from unsupervised.clustering.mean_shift import MeanShift
+from unsupervised.clustering.dbscan import DBSCAN, two_moons
 from unsupervised.clustering.fuzzy_cmeans import FuzzyCMeans
+from unsupervised.clustering.kmeans import KMeans
+from unsupervised.clustering.mean_shift import MeanShift
+from unsupervised.dimensionality_reduction import umap_wrapper
+from unsupervised.dimensionality_reduction.lda import LDA
 from unsupervised.dimensionality_reduction.pca import PCA
 from unsupervised.dimensionality_reduction.svd import TruncatedSVD
-from unsupervised.dimensionality_reduction.lda import LDA
 from unsupervised.dimensionality_reduction.tsne import tsne
-from unsupervised.association_rules.apriori import apriori, rules
-from unsupervised.association_rules.fp_growth import fp_growth
-from unsupervised.association_rules.eclat import eclat
 
 BLOBS = np.vstack([np.random.default_rng(0).normal(c, .35, (60, 2))
                    for c in ([0, 0], [3, 3], [0, 4])])
@@ -29,6 +32,14 @@ def test_kmeans_recovers_blobs():
     truth = np.repeat([0, 1, 2], 60)
     km = KMeans(k=3, seed=0).fit(BLOBS)
     assert _pair_agreement(km.labels, truth) > 0.9
+
+
+def test_kmeans_handles_identical_points_and_validates_k():
+    X = np.zeros((4, 2))
+    km = KMeans(k=2, seed=0).fit(X)
+    assert np.isfinite(km.centers).all() and km.inertia == 0
+    with pytest.raises(ValueError):
+        KMeans(k=5).fit(X)
 
 def test_dbscan_solves_two_moons():
     X = two_moons(300)                                # returns X only
@@ -70,6 +81,19 @@ def test_tsne_smoke(digits):
     X, y = digits
     Z = tsne(X[:120], n_iters=120)
     assert Z.shape == (120, 2) and np.isfinite(Z).all()
+
+
+def test_umap_wrapper_contract(monkeypatch):
+    class FakeUMAP:
+        def __init__(self, n_components, **kwargs):
+            self.n_components = n_components
+
+        def fit_transform(self, X):
+            return np.asarray(X)[:, :self.n_components]
+
+    monkeypatch.setattr(umap_wrapper, "_load_umap", lambda: FakeUMAP)
+    X = np.arange(20, dtype=float).reshape(5, 4)
+    assert umap_wrapper.embed(X, n_components=2).shape == (5, 2)
 
 def test_association_rules_all_three_agree():
     ap = apriori(BASKETS, min_support=0.3)            # {frozenset: support}

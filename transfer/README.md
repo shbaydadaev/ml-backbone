@@ -9,6 +9,11 @@ Reuse representations from a model pretrained on a large source task for a small
 
 Practical ladder: freeze-all → unfreeze top block → unfreeze all with discriminative LRs. For LLMs, parameter-efficient fine-tuning (LoRA/adapters) trains <1% of weights.
 
+Both builders raise if requested pretrained weights cannot be loaded. Pass
+`pretrained=False` for an intentionally random initialization, or explicitly set
+`allow_random_fallback=True`. Feature extraction should normally use pretrained
+weights; freezing a random backbone is only useful for wiring tests.
+
 ## Interview questions
 1. Why does a lower learning rate matter when unfreezing a pretrained backbone? (catastrophic forgetting)
 2. When would feature extraction beat full fine-tuning? (few labels — less overfitting)

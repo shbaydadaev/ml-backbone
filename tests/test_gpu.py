@@ -20,7 +20,7 @@ def test_default_device_is_cuda_after_use_gpu():
 
 @cuda
 def test_model_and_generator_land_on_gpu():
-    from common.utils import use_gpu, seeded_generator
+    from common.utils import seeded_generator, use_gpu
     use_gpu(verbose=False)
     from deep_learning.cnn.simple_cnn import SimpleCNN, make_data
     m, (X, y) = SimpleCNN(), make_data(32)
@@ -33,8 +33,8 @@ def test_model_and_generator_land_on_gpu():
 def test_one_training_step_runs_on_gpu():
     from common.utils import use_gpu
     use_gpu(verbose=False)
-    from deep_learning.cnn.vit import TinyViT
     from deep_learning.cnn.simple_cnn import make_data
+    from deep_learning.cnn.vit import TinyViT
     X, y = make_data(64)
     model = TinyViT()
     opt = torch.optim.Adam(model.parameters(), lr=1e-3)

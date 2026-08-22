@@ -1,7 +1,8 @@
 """LSTM / GRU / BiLSTM sequence classifiers (torch) on a toy task:
 classify whether a noisy sequence's early tokens sum positive — requires memory."""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 

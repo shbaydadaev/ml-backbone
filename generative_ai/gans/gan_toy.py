@@ -1,7 +1,8 @@
 """Minimal GAN on 2-D data (mixture of 2 Gaussians). Watch the generator cover
 both modes — or collapse to one if you weaken the discriminator. (torch)"""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 

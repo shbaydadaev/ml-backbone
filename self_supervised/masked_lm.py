@@ -1,7 +1,8 @@
 """Masked Language Modeling (BERT-style) on a toy character corpus:
 mask 15% of tokens, predict them with a small Transformer encoder. (torch)"""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 

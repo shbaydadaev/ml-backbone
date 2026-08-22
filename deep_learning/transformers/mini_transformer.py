@@ -8,8 +8,11 @@ Family notes:
   LLaMA = this + RMSNorm instead of LayerNorm, RoPE instead of learned positions, SwiGLU MLP
 """
 import math
+
 try:
-    import torch, torch.nn as nn, torch.nn.functional as F
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
 except ImportError:
     torch = None
 

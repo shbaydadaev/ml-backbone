@@ -1,7 +1,8 @@
 """Minimal CNN classifier (torch): Conv -> ReLU -> Pool ×2 -> FC.
 Trains on synthetic 16x16 images: class 0 = vertical bar, class 1 = horizontal bar."""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 

@@ -2,7 +2,8 @@
 (reparameterization trick keeps it differentiable); loss = recon + KL(q(z|x)‖N(0,I)).
 The KL term organizes the latent space so you can SAMPLE new data from the prior."""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 

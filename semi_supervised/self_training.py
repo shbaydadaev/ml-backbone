@@ -1,5 +1,6 @@
 """Self-Training: iteratively pseudo-label the most confident unlabeled points."""
 import numpy as np
+
 from supervised.classification.logistic_regression import LogisticRegression
 
 

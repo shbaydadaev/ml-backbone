@@ -1,7 +1,8 @@
 """Vanilla Autoencoder (torch): encoder compresses to a bottleneck, decoder
 reconstructs. Uses: compression, denoising, anomaly detection (high recon error)."""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 

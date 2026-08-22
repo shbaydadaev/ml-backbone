@@ -1,6 +1,7 @@
 """REINFORCE (Monte-Carlo policy gradient) with a softmax tabular policy.
 ∇J = E[ (G_t − b) ∇ log π(a_t|s_t) ];  baseline b reduces variance, keeps it unbiased."""
 import numpy as np
+
 from reinforcement.gridworld import GridWorld
 
 

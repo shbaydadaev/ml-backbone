@@ -1,12 +1,15 @@
 """Semi-supervised, self-supervised, transfer learning branches."""
-import numpy as np, torch
+import numpy as np
+import pytest
+import torch
 from conftest import accuracy
-from semi_supervised.self_training import self_train
-from semi_supervised.co_training import co_train
-from supervised.classification.logistic_regression import LogisticRegression
-from self_supervised.contrastive_simclr import nt_xent
+
 from self_supervised import byol, masked_lm
-from transfer import fine_tuning, feature_extraction
+from self_supervised.contrastive_simclr import nt_xent
+from semi_supervised.co_training import co_train
+from semi_supervised.self_training import self_train
+from supervised.classification.logistic_regression import LogisticRegression
+from transfer import feature_extraction, fine_tuning
 
 
 def test_self_training_beats_supervised_baseline(digits_binary):
@@ -50,3 +53,21 @@ def test_transfer_builders_and_lr_groups():
     assert len(frozen) > 0 and len(trainable) > 0       # frozen backbone + live head
     x = torch.randn(2, 3, 64, 64)
     assert model(x).shape == (2, 4)
+
+
+def test_transfer_pretrained_failure_requires_explicit_fallback(monkeypatch):
+    original = feature_extraction.models.resnet18
+
+    def offline_resnet18(*, weights):
+        if weights is not None:
+            raise OSError("offline")
+        return original(weights=None)
+
+    monkeypatch.setattr(feature_extraction.models, "resnet18", offline_resnet18)
+    with pytest.raises(RuntimeError, match="pretrained ResNet-18 weights"):
+        feature_extraction.build(pretrained=True)
+    model, _ = feature_extraction.build(pretrained=True, allow_random_fallback=True)
+    assert model.fc.out_features == 10
+
+    with pytest.raises(RuntimeError, match="pretrained ResNet-18 weights"):
+        fine_tuning.build(pretrained=True)

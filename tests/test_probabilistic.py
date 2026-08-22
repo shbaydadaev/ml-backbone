@@ -1,7 +1,8 @@
 """Probabilistic graphical models."""
 import numpy as np
+
+from probabilistic.bayesian_network import query
 from probabilistic.hmm import HMM
-from probabilistic.bayesian_network import joint, query
 from probabilistic.mrf_ising import denoise
 
 

@@ -1,6 +1,7 @@
 """Bagging + Random Forest built on our from-scratch DecisionTree.
 RF = bagging + random feature subset per tree (decorrelates the ensemble)."""
 import numpy as np
+
 from supervised.classification.decision_tree import DecisionTree
 
 
