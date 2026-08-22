@@ -7,15 +7,23 @@ class KNN:
         self.k = k
 
     def fit(self, X, y):
-        self.X, self.y = X, y
+        self.X, self.y = np.asarray(X), np.asarray(y)
+        if self.X.ndim != 2 or self.y.ndim != 1 or len(self.X) != len(self.y):
+            raise ValueError("X must be 2-D and y must be a matching 1-D array")
+        if not isinstance(self.k, (int, np.integer)) or not 1 <= self.k <= len(self.X):
+            raise ValueError("k must be an integer between 1 and the number of samples")
         return self
 
     def predict(self, Xq):
         # pairwise squared distances (n_query, n_train) — vectorized
         d2 = ((Xq[:, None, :] - self.X[None, :, :]) ** 2).sum(-1)
-        idx = np.argpartition(d2, self.k, axis=1)[:, :self.k]
+        idx = np.argpartition(d2, self.k - 1, axis=1)[:, :self.k]
         votes = self.y[idx]
-        return np.array([np.bincount(v.astype(int)).argmax() for v in votes])
+        winners = []
+        for vote in votes:
+            labels, counts = np.unique(vote, return_counts=True)
+            winners.append(labels[counts.argmax()])
+        return np.asarray(winners)
 
 
 if __name__ == "__main__":

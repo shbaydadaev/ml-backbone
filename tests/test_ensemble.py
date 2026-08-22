@@ -1,14 +1,15 @@
 """Ensemble branch on binary mini-MNIST."""
 import numpy as np
 from conftest import accuracy
-from ensemble.bagging_random_forest import RandomForest
+
 from ensemble.adaboost import AdaBoost
+from ensemble.bagging_random_forest import RandomForest
 from ensemble.gradient_boosting import GradientBoosting
 from ensemble.stacking import Stacking
 from ensemble.voting import VotingClassifier
-from supervised.classification.logistic_regression import LogisticRegression
-from supervised.classification.knn import KNN
 from supervised.classification.decision_tree import DecisionTree
+from supervised.classification.knn import KNN
+from supervised.classification.logistic_regression import LogisticRegression
 
 
 def test_random_forest(digits_binary):

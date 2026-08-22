@@ -5,7 +5,8 @@ Train:    min E ||ε − εθ(x_t, t)||²
 Sample:   x_{t-1} = 1/√α_t (x_t − (1−α_t)/√(1−ᾱ_t) εθ) + σ_t z
 """
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 import math

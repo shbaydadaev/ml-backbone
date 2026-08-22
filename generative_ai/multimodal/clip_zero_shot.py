@@ -2,7 +2,9 @@
 space; zero-shot classification = nearest text embedding. Toy modalities:
 'images' = 8-D vectors, 'texts' = 6-D vectors, with paired data. (torch)"""
 try:
-    import torch, torch.nn as nn, torch.nn.functional as F
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
 except ImportError:
     torch = None
 
@@ -35,7 +37,9 @@ def demo(steps=400, n_classes=3, per=60):
         class_emb = F.normalize(txt_enc(txt_proto), dim=1)
         zi = F.normalize(img_enc(imgs), dim=1)
         pred = (zi @ class_emb.T).argmax(1)
-    print(f"zero-shot accuracy (no classifier ever trained): {(pred == y).float().mean():.3f}")
+    accuracy = (pred == y).float().mean().item()
+    print(f"zero-shot accuracy (no classifier ever trained): {accuracy:.3f}")
+    return accuracy
 
 
 if __name__ == "__main__":

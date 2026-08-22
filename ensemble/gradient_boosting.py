@@ -2,6 +2,7 @@
 negative gradient of the loss (= residuals for squared error).
 F_m(x) = F_{m-1}(x) + ν · tree_m(x). XGBoost/LightGBM/CatBoost industrialize this."""
 import numpy as np
+
 from supervised.classification.decision_tree import Node
 
 

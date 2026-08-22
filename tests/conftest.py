@@ -4,7 +4,9 @@ Datasets used (all small & fast, no downloads):
 - digits  : sklearn's 8x8 handwritten digits ("mini-MNIST"), 1797 samples
 - sine    : synthetic noisy sine time series for sequence models
 """
-import sys, os
+import os
+import sys
+
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import numpy as np
@@ -68,8 +70,8 @@ def sine_series():
     t = np.linspace(0, 20 * np.pi, 2000)
     s = np.sin(t) + 0.1 * rng.normal(size=t.size)
     W = 24
-    Xw = np.stack([s[i:i + W] for i in range(len(s) - W - 1)])
-    y_next = s[W + 1:]
+    Xw = np.stack([s[i:i + W] for i in range(len(s) - W)])
+    y_next = s[W:]
     y_cls = (y_next > 0).astype(int)
     return Xw, y_next, y_cls
 

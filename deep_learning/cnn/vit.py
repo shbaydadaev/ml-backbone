@@ -1,7 +1,8 @@
 """Vision Transformer (ViT), minimal: image -> patches -> linear embed -> [CLS] +
 positional embeddings -> Transformer encoder -> classify from [CLS]."""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 

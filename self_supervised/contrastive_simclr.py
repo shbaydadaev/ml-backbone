@@ -1,7 +1,9 @@
 """SimCLR core: NT-Xent (normalized temperature-scaled cross-entropy) contrastive loss.
 Demo on toy vectors: 'augmentation' = additive noise; encoder = small MLP. (torch)"""
 try:
-    import torch, torch.nn as nn, torch.nn.functional as F
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
 except ImportError:
     torch = None
 

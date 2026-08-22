@@ -3,7 +3,8 @@ Gradients flow through the identity path, enabling very deep nets.
 EfficientNet note: keeps residuals but scales depth/width/resolution jointly
 (compound scaling) with mobile inverted-bottleneck (MBConv) blocks."""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
 except ImportError:
     torch = None
 

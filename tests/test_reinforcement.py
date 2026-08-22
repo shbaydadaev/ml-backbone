@@ -1,7 +1,9 @@
 """Reinforcement branch on GridWorld (fast settings)."""
-import numpy as np, torch
+import numpy as np
+import torch
+
+from reinforcement import actor_critic, dqn, policy_gradient, q_learning, sarsa
 from reinforcement.gridworld import GridWorld, greedy_path
-from reinforcement import q_learning, sarsa, policy_gradient, actor_critic, dqn
 
 
 def _improves(returns, k=30):

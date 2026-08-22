@@ -1,6 +1,8 @@
 """Provider-agnostic LLM API patterns (pseudocode-style, no network calls).
 Every major provider (OpenAI, Anthropic, Google, Mistral, local llama.cpp/vLLM)
 exposes the same shape: messages in, completion out, optional tools & streaming."""
+import json
+
 
 def chat(messages, model="<provider-model>", temperature=0.7, tools=None):
     """The universal request shape:
@@ -15,9 +17,8 @@ def extract_json(text, schema_hint, retries=2):
     prompt = f"Return ONLY JSON matching: {schema_hint}\n\nText: {text}"
     for _ in range(retries + 1):
         try:
-            import json
             return json.loads(chat([{"role": "user", "content": prompt}]))
-        except Exception:
+        except (json.JSONDecodeError, TypeError):
             continue
     return None
 

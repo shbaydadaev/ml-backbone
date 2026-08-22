@@ -1,6 +1,7 @@
 """SARSA (on-policy TD control): bootstraps from the action actually taken —
 learns the value of the ε-greedy policy itself, so it prefers safer routes."""
 import numpy as np
+
 from reinforcement.gridworld import GridWorld, greedy_path
 
 

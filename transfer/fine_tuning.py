@@ -1,20 +1,28 @@
 """Fine-tuning with discriminative learning rates: small LR for the pretrained
 backbone, larger LR for the fresh head — the standard recipe."""
 try:
-    import torch, torch.nn as nn
+    import torch
+    import torch.nn as nn
     from torchvision import models
 except ImportError:
     torch = None
 
 
-def build(num_classes=10, backbone_lr=1e-5, head_lr=1e-3, pretrained=True):
+def build(num_classes=10, backbone_lr=1e-5, head_lr=1e-3, pretrained=True,
+          allow_random_fallback=False):
+    """Build ResNet-18 parameter groups for discriminative fine-tuning."""
     from common.utils import use_gpu; use_gpu()
     if torch is None:
         raise ImportError("pip install torch torchvision")
     try:
         model = models.resnet18(weights=models.ResNet18_Weights.DEFAULT if pretrained else None)
-    except Exception as e:                                     # offline: fall back to random init
-        print(f"[transfer] pretrained weights unavailable ({type(e).__name__}); using random init")
+    except (OSError, RuntimeError) as exc:
+        if not allow_random_fallback:
+            raise RuntimeError(
+                "pretrained ResNet-18 weights are unavailable; pass pretrained=False "
+                "or allow_random_fallback=True explicitly"
+            ) from exc
+        print(f"[transfer] pretrained weights unavailable ({type(exc).__name__}); using random init")
         model = models.resnet18(weights=None)
     model.fc = nn.Linear(model.fc.in_features, num_classes)
     opt = torch.optim.AdamW([

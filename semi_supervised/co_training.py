@@ -1,5 +1,6 @@
 """Co-Training: two classifiers on two feature views label data for each other."""
 import numpy as np
+
 from supervised.classification.logistic_regression import LogisticRegression
 
 

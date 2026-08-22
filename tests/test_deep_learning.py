@@ -1,16 +1,20 @@
 """Deep learning branch: MLP on mini-MNIST, CNN, RNNs on time series,
 Transformer, GNN, Autoencoder/VAE."""
-import numpy as np, torch, torch.nn as nn
+import numpy as np
+import torch
+import torch.nn as nn
 from conftest import accuracy
-from deep_learning.fnn.mlp_numpy import MLP, grad_check
-from deep_learning.cnn.simple_cnn import SimpleCNN, make_data as cnn_data
-from deep_learning.cnn.resnet_block import ResidualBlock
-from deep_learning.cnn.vit import TinyViT
-from deep_learning.rnn.rnn_variants import SeqClassifier
-from deep_learning.transformers.mini_transformer import MiniGPT
-from deep_learning.gnn.gnn_layers import GCNLayer, SAGELayer, GATLayer, two_communities
+
 from deep_learning.autoencoders.autoencoder import Autoencoder
 from deep_learning.autoencoders.vae import VAE, loss_fn
+from deep_learning.cnn.resnet_block import ResidualBlock
+from deep_learning.cnn.simple_cnn import SimpleCNN
+from deep_learning.cnn.simple_cnn import make_data as cnn_data
+from deep_learning.cnn.vit import TinyViT
+from deep_learning.fnn.mlp_numpy import MLP, grad_check
+from deep_learning.gnn.gnn_layers import GATLayer, GCNLayer, SAGELayer, two_communities
+from deep_learning.rnn.rnn_variants import SeqClassifier
+from deep_learning.transformers.mini_transformer import MiniGPT
 
 
 def test_mlp_gradient_check_and_digits(digits_multiclass):
@@ -38,11 +42,8 @@ def test_resnet_block_preserves_shape_and_vit_runs(digits):
     x = torch.randn(4, 8, 16, 16)
     assert ResidualBlock(8).forward(x).shape == x.shape
     Xd = torch.tensor(digits[0][:8], dtype=torch.float32).reshape(-1, 1, 8, 8)
-    try:
-        out = TinyViT()(Xd)
-    except Exception:
-        out = TinyViT()(torch.randn(4, 1, 16, 16))             # whatever its native size
-    assert out.dim() == 2
+    out = TinyViT(img=8, patch=4)(Xd)
+    assert out.shape == (8, 2)
 
 def test_rnn_variants_on_sine(sine_series):
     Xw, _, ycls = sine_series

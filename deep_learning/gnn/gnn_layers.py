@@ -6,7 +6,9 @@ GraphSAGE: H' = σ( [H ‖ mean(neighbors)] W )    (concat self with aggregate; 
 GAT:       H' = σ( Σ_j α_ij H_j W ),  α = softmax over learned attention scores
 """
 try:
-    import torch, torch.nn as nn, torch.nn.functional as F
+    import torch
+    import torch.nn as nn
+    import torch.nn.functional as F
 except ImportError:
     torch = None
 

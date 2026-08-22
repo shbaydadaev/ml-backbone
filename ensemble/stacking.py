@@ -1,9 +1,10 @@
 """Stacking: base models' OUT-OF-FOLD predictions become features for a meta-model.
 Out-of-fold is essential — otherwise the meta-learner learns from leaked fits."""
 import numpy as np
-from supervised.classification.logistic_regression import LogisticRegression
-from supervised.classification.knn import KNN
+
 from supervised.classification.decision_tree import DecisionTree
+from supervised.classification.knn import KNN
+from supervised.classification.logistic_regression import LogisticRegression
 
 
 def kfold_indices(n, k, seed=0):

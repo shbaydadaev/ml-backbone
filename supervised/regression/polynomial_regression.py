@@ -1,5 +1,6 @@
 """Polynomial Regression = linear regression on polynomial feature expansion."""
 import numpy as np
+
 from supervised.regression.linear_regression import LinearRegression
 
 

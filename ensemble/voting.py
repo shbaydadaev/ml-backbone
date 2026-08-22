@@ -1,9 +1,10 @@
 """Voting ensembles: HARD = majority of class votes; SOFT = argmax of averaged
 probabilities (usually better — uses confidence, needs calibrated members)."""
 import numpy as np
+
+from supervised.classification.knn import KNN
 from supervised.classification.logistic_regression import LogisticRegression
 from supervised.classification.naive_bayes import GaussianNB
-from supervised.classification.knn import KNN
 
 
 class VotingClassifier:

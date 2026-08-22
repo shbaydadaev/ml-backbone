@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ml-backbone"
+version = "0.1.0"
+description = "From-scratch machine-learning reference implementations and study guides"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Shokhrukh Baydadaev"},
+]
+dependencies = [
+  "numpy>=1.26,<3",
+  "torch==2.5.1",
+  "torchvision==0.20.1",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8,<10",
+  "pytest-cov>=5,<8",
+  "scikit-learn>=1.4,<2",
+]
+optional = [
+  "matplotlib>=3.8,<4",
+  "umap-learn>=0.5,<1",
+  "xgboost>=2,<4",
+  "lightgbm>=4,<5",
+  "catboost>=1.2,<2",
+]
+dev = [
+  "pytest>=8,<10",
+  "pytest-cov>=5,<8",
+  "scikit-learn>=1.4,<2",
+  "ruff>=0.8,<1",
+  "build>=1.2,<2",
+  "twine>=5,<7",
+]
+
+[tool.setuptools.packages.find]
+include = [
+  "common*",
+  "deep_learning*",
+  "ensemble*",
+  "generative_ai*",
+  "probabilistic*",
+  "reinforcement*",
+  "self_supervised*",
+  "semi_supervised*",
+  "supervised*",
+  "transfer*",
+  "unsupervised*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = [
+  "common",
+  "deep_learning",
+  "ensemble",
+  "generative_ai",
+  "probabilistic",
+  "reinforcement",
+  "self_supervised",
+  "semi_supervised",
+  "supervised",
+  "transfer",
+  "unsupervised",
+]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 75
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "BLE"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["BLE001"]
