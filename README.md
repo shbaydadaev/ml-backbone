@@ -43,6 +43,7 @@ ml-backbone/
 ├── tests/                       Branch-by-branch tests on mini-MNIST / time series / GridWorld
 └── docs/
     ├── ARCHITECTURE.md          Select the Right Tool + Multi-Model Pipeline design
+    ├── architectures/           55 code-matched Mermaid architecture graphs
     └── STUDY_PLANS.md           12-week roadmap + per-branch study plans and projects
 ```
 
@@ -94,6 +95,7 @@ docker run --rm -it ml-backbone bash                         # interactive shell
 ## How to use this repo
 
 - **Study**: read a branch README top-to-bottom, then step through the code — every file is < ~150 lines.
+- **Visualize**: browse the [architecture graph catalog](docs/architectures/README.md) for one graph per implemented module.
 - **Interview prep**: each README ends with interview questions; the code is the answer to "implement X from scratch."
 - **Project planning**: see `docs/ARCHITECTURE.md` for tool selection and pipeline design, and `docs/STUDY_PLANS.md` for hands-on projects per branch.
 
